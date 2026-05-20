@@ -8,7 +8,7 @@
 <style>
 :root {
   --ink: #0a0604;
-  --paper: #f2e8d5;
+  --paper: #f2e8d5
   --aged: #e8d9b8;
   --rust: #8b2500;
   --amber: #c47a0a;
@@ -189,92 +189,33 @@ body::before {
 @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
-/* CHAPTER SECTIONS */
-/* ── DARK CHAPTERS: white text on dark background ── */
-.chapter.dark {
-  background: #0a0604;
-  color: rgba(242,232,213,0.88);
-}
+/* COLOUR SYSTEM: dark bg = white text, light bg = dark text */
 
-.chapter.dark * {
-  color: inherit;
-}
+/* LIGHT CHAPTERS */
+.chapter { background: var(--paper); position: relative; }
+.chapter:nth-child(even) { background: var(--cream); }
+.chapter * { color: #1a0e05 !important; }
+.chapter .chapter-num { color: #c47a0a !important; }
+.chapter .artist-tagline { color: #7a2000 !important; }
+.chapter .artist-years, .chapter .more-label { color: #5a4030 !important; }
+.chapter .track { background: rgba(139,37,0,0.08) !important; border: 1px solid rgba(139,37,0,0.25) !important; }
+.chapter .gateway * { color: #f2e8d5 !important; }
+.chapter .gateway .gateway-song { color: #c47a0a !important; }
+.chapter .listen-btn.yt * { color: #fff !important; }
+.chapter .listen-btn.sp * { color: #000 !important; }
 
+/* DARK CHAPTERS */
+.chapter.dark { background: #0a0604 !important; }
+.chapter.dark * { color: #f2e8d5 !important; }
 .chapter.dark .chapter-num,
-.chapter.dark .artist-years,
-.chapter.dark .more-label,
-.chapter.dark .faded {
-  color: rgba(242,232,213,0.5);
-}
-
-.chapter.dark .chapter-title,
-.chapter.dark .artist-name {
-  color: #f2e8d5;
-}
-
 .chapter.dark .artist-tagline,
-.chapter.dark .gateway-song,
-.chapter.dark .chapter-title em {
-  color: var(--amber);
-}
+.chapter.dark .gateway-song { color: #c47a0a !important; }
+.chapter.dark .artist-years,
+.chapter.dark .more-label { color: rgba(242,232,213,0.5) !important; }
+.chapter.dark .track { background: rgba(255,255,255,0.07) !important; border: 1px solid rgba(242,232,213,0.2) !important; }
+.chapter.dark .listen-btn.yt * { color: #fff !important; }
+.chapter.dark .listen-btn.sp * { color: #000 !important; }
 
-.chapter.dark .chapter-desc {
-  color: rgba(242,232,213,0.7);
-}
-
-.chapter.dark .thread {
-  color: rgba(242,232,213,0.9);
-  background: rgba(196,122,10,0.08);
-}
-
-.chapter.dark .gateway {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(196,122,10,0.25);
-}
-
-.chapter.dark .intro-box {
-  background: rgba(255,255,255,0.04);
-}
-
-.chapter.dark .track {
-  color: rgba(242,232,213,0.7);
-  border-color: rgba(242,232,213,0.15);
-}
-
-.chapter.dark .track:hover {
-  color: #f2e8d5;
-  border-color: var(--amber);
-}
-
-/* ── LIGHT CHAPTERS: dark text on light background ── */
-.chapter:not(.dark) {
-  color: #1a0e05;
-}
-
-.chapter:not(.dark) .artist-body,
-.chapter:not(.dark) .gateway-text,
-.chapter:not(.dark) .circumstance-text,
-.chapter:not(.dark) .thread {
-  color: #2a1f14;
-}
-
-.chapter:not(.dark) .artist-name,
-.chapter:not(.dark) .chapter-title {
-  color: #1a0e05;
-}
-
-.chapter:not(.dark) .artist-tagline {
-  color: var(--rust);
-}
-
-.chapter {
-  background: var(--paper);
-  position: relative;
-}
-
-.chapter:nth-child(even) {
-  background: var(--cream);
-}
 
 .chapter-inner {
   max-width: 900px;
