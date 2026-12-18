@@ -2,12 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<style>.chapter:not(.dark) .artist-name,.chapter:not(.dark) .artist-years,.chapter:not(.dark) .artist-tagline,.chapter:not(.dark) .artist-body,.chapter:not(.dark) .artist-body p,.chapter:not(.dark) .chapter-title,.chapter:not(.dark) .chapter-desc,.chapter:not(.dark) .chapter-num,.chapter:not(.dark) .more-label,.chapter:not(.dark) .thread,.chapter:not(.dark) .track{color:#1a0e05!important}.chapter.dark .artist-name,.chapter.dark .artist-body,.chapter.dark .artist-body p,.chapter.dark .chapter-title,.chapter.dark .chapter-desc,.chapter.dark .chapter-num,.chapter.dark .more-label,.chapter.dark .thread,.chapter.dark .track,.chapter.dark .intro-box p{color:#f2e8d5!important}.chapter.dark .artist-tagline,.chapter.dark .gateway-song{color:#c47a0a!important}.chapter.dark{background:#0a0604!important}.gateway{background:#0a0604!important}.gateway .gateway-song{color:#c47a0a!important}.gateway .gateway-text{color:rgba(242,232,213,0.9)!important}.circumstance{background:#1a0e05!important}.circumstance-text{color:rgba(242,232,213,0.9)!important}.intro-box{background:#1a0e05!important}.intro-box p{color:rgba(242,232,213,0.88)!important}.intro-box strong{color:#c47a0a!important}.thread{color:#f2e8d5!important}</style>
-  <style>#artist-sleepy-john-estes{background:#0a0604!important}#artist-sleepy-john-estes .artist-name,#artist-sleepy-john-estes .artist-body,#artist-sleepy-john-estes .artist-body p,#artist-sleepy-john-estes .more-label,#artist-sleepy-john-estes .circumstance-text,#artist-sleepy-john-estes .thread{color:#f2e8d5!important}#artist-sleepy-john-estes .artist-tagline,#artist-sleepy-john-estes .gateway-song{color:#c47a0a!important}#artist-sleepy-john-estes .artist-years{color:rgba(242,232,213,0.55)!important}#artist-sleepy-john-estes .gateway{background:#0a0604!important}#artist-sleepy-john-estes .gateway-text{color:rgba(242,232,213,0.9)!important}#artist-sleepy-john-estes .track{color:#f2e8d5!important;background:rgba(255,255,255,0.07)!important}</style>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Blues — A Compendium for the Uninitiated</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400;1,700&family=Special+Elite&family=Crimson+Text:ital,wght@0,400;0,600;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
 <style>
+/* MASTER COLOUR RULES — these override everything */
+/* Light chapters — ALL descendant text forced dark */
+.chapter:not(.dark) .artist-name,
+.chapter:not(.dark) .artist-years,
+.chapter:not(.dark) .artist-tagline,
+.chapter:not(.dark) .artist-body,
+.chapter:not(.dark) .artist-body p,
+.chapter:not(.dark) .chapter-title,
+.chapter:not(.dark) .chapter-desc,
+.chapter:not(.dark) .chapter-num,
+.chapter:not(.dark) .more-label,
+.chapter:not(.dark) .thread,
+.chapter:not(.dark) .thread strong { color: #1a0e05 !important; }
+.chapter:not(.dark) .track { color: #1a0e05 !important; }
+
+/* Dark chapters — ALL descendant text forced white */
+.chapter.dark .artist-name,
+.chapter.dark .artist-body,
+.chapter.dark .artist-body p,
+.chapter.dark .chapter-title,
+.chapter.dark .chapter-desc,
+.chapter.dark .chapter-num,
+.chapter.dark .more-label,
+.chapter.dark .thread,
+.chapter.dark .track,
+.chapter.dark .intro-box p { color: #f2e8d5 !important; }
+.chapter.dark .artist-tagline,
+.chapter.dark .gateway-song { color: #c47a0a !important; }
+.chapter.dark { background: #0a0604 !important; }
+
+/* Gateway boxes — always dark bg, always white text, in ANY chapter */
+.gateway { background: #0a0604 !important; }
+.gateway .gateway-song { color: #c47a0a !important; }
+.gateway .gateway-text { color: rgba(242,232,213,0.9) !important; }
+
+/* Circumstance boxes — always dark bg, always white text, in ANY chapter */
+.circumstance { background: #1a0e05 !important; }
+.circumstance-text { color: rgba(242,232,213,0.9) !important; }
+
+/* Intro boxes — always dark bg, always white text */
+.intro-box { background: #1a0e05 !important; }
+.intro-box p { color: rgba(242,232,213,0.88) !important; }
+.intro-box strong { color: #c47a0a !important; }
+
 :root {
   --ink: #0a0604;
   --paper: #f2e8d5;
@@ -191,92 +233,71 @@ body::before {
 @keyframes pulse { 0%,100%{opacity:0.4} 50%{opacity:0.8} }
 @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
 
-/* CHAPTER SECTIONS */
-/* ── DARK CHAPTERS: white text on dark background ── */
-.chapter.dark {
-  background: #0a0604;
-  color: rgba(242,232,213,0.88);
-}
 
-.chapter.dark * {
-  color: inherit;
-}
+/* ══════════════════════════════════════════════════════
+   THE RULE: dark background = white text, light = dark
+   ══════════════════════════════════════════════════════ */
 
-.chapter.dark .chapter-num,
-.chapter.dark .artist-years,
-.chapter.dark .more-label,
-.chapter.dark .faded {
-  color: rgba(242,232,213,0.5);
-}
-
+/* 1. DARK CHAPTERS — force dark background, white text on everything */
+.chapter.dark { background: #0a0604 !important; }
 .chapter.dark .chapter-title,
-.chapter.dark .artist-name {
-  color: #f2e8d5;
-}
-
+.chapter.dark .chapter-desc,
+.chapter.dark .artist-name,
+.chapter.dark .artist-body,
+.chapter.dark .artist-body p,
+.chapter.dark .gateway-text,
+.chapter.dark .circumstance-text,
+.chapter.dark .thread,
+.chapter.dark .intro-box,
+.chapter.dark .intro-box p,
+.chapter.dark .more-label,
+.chapter.dark .track,
+.chapter.dark .chapter-num { color: #f2e8d5 !important; }
 .chapter.dark .artist-tagline,
-.chapter.dark .gateway-song,
-.chapter.dark .chapter-title em {
-  color: var(--amber);
-}
+.chapter.dark .gateway-song { color: #c47a0a !important; }
+.chapter.dark .artist-years { color: rgba(242,232,213,0.55) !important; }
+.chapter.dark .track { background: rgba(255,255,255,0.07) !important; border-color: rgba(242,232,213,0.2) !important; }
 
-.chapter.dark .chapter-desc {
-  color: rgba(242,232,213,0.7);
-}
+/* 2. GATEWAY BOXES — always dark background, always white text (in ANY chapter) */
+.gateway { background: #0a0604 !important; }
+.gateway .gateway-song { color: #c47a0a !important; }
+.gateway .gateway-text { color: rgba(242,232,213,0.88) !important; }
 
-.chapter.dark .thread {
-  color: rgba(242,232,213,0.9);
-  background: rgba(196,122,10,0.08);
-}
+/* 3. LIGHT CHAPTERS — dark text on all text elements */
+.chapter .chapter-title,
+.chapter .chapter-desc,
+.chapter .artist-name,
+.chapter .artist-body,
+.chapter .artist-body p,
+.chapter .thread { color: #1a0e05 !important; }
+.chapter .artist-tagline { color: #5a1500 !important; }
+.chapter .artist-years,
+.chapter .chapter-num,
+.chapter .more-label { color: #5a3a20 !important; }
+.chapter .track { color: #1a0e05 !important; background: rgba(139,37,0,0.08) !important; }
 
-.chapter.dark .gateway {
-  background: rgba(255,255,255,0.04);
-  border: 1px solid rgba(196,122,10,0.25);
-}
+/* circumstance box — always dark background with amber border, always white text */
+.circumstance { background: #1a0e05 !important; border-left: 3px solid var(--amber) !important; }
+.circumstance-text { color: rgba(242,232,213,0.9) !important; }
 
-.chapter.dark .intro-box {
-  background: rgba(255,255,255,0.04);
-}
+/* intro-box always has dark background — always light text */
+.intro-box { background: var(--smoke) !important; }
+.intro-box p { color: rgba(242,232,213,0.88) !important; }
+.intro-box strong { color: var(--amber) !important; }
 
-.chapter.dark .track {
-  color: rgba(242,232,213,0.7);
-  border-color: rgba(242,232,213,0.15);
-}
+/* Dark overrides win over light (specificity order — dark comes last) */
+.chapter.dark .chapter-title,
+.chapter.dark .chapter-desc,
+.chapter.dark .artist-name,
+.chapter.dark .artist-body,
+.chapter.dark .artist-body p,
+.chapter.dark .thread,
+.chapter.dark .intro-box p,
+.chapter.dark .track { color: #f2e8d5 !important; }
 
-.chapter.dark .track:hover {
-  color: #f2e8d5;
-  border-color: var(--amber);
-}
-
-/* ── LIGHT CHAPTERS: dark text on light background ── */
-.chapter:not(.dark) {
-  color: #1a0e05;
-}
-
-.chapter:not(.dark) .artist-body,
-.chapter:not(.dark) .gateway-text,
-.chapter:not(.dark) .circumstance-text,
-.chapter:not(.dark) .thread {
-  color: #2a1f14;
-}
-
-.chapter:not(.dark) .artist-name,
-.chapter:not(.dark) .chapter-title {
-  color: #1a0e05;
-}
-
-.chapter:not(.dark) .artist-tagline {
-  color: var(--rust);
-}
-
-.chapter {
-  background: var(--paper);
-  position: relative;
-}
-
-.chapter:nth-child(even) {
-  background: var(--cream);
-}
+/* Chapter backgrounds */
+.chapter { background: var(--paper); position: relative; }
+.chapter:nth-child(even) { background: var(--cream); }
 
 .chapter-inner {
   max-width: 900px;
@@ -389,14 +410,14 @@ body::before {
   font-family: 'IM Fell English', serif;
   font-style: italic;
   font-size: 16px;
-  color: var(--rust);
+  color: #5a1500;
   margin-bottom: 16px;
 }
 
 .artist-body {
   font-size: 17px;
   line-height: 1.75;
-  color: #2a1f14;
+  color: #1a0e05;
   margin-bottom: 24px;
 }
 
@@ -519,7 +540,7 @@ body::before {
   font-family: 'IM Fell English', serif;
   font-style: italic;
   font-size: 15px;
-  color: rgba(242,232,213,0.9);
+  color: #1a0e05;
   line-height: 1.6;
 }
 
@@ -737,6 +758,51 @@ body::before {
   color: var(--amber);
   font-weight: 600;
 }
+
+/* ══════════════════════════════════════
+   MOBILE RESPONSIVE
+   ══════════════════════════════════════ */
+
+@media (max-width: 768px) {
+  .nav { overflow-x: auto; white-space: nowrap; padding: 0 16px; }
+  .nav-links { gap: 16px; }
+  .nav-link { font-size: 9px; letter-spacing: 1px; }
+  .chapter-inner { padding: 48px 20px 60px; }
+  .chapter-header { margin-bottom: 40px; }
+  .chapter-title { font-size: clamp(26px, 8vw, 42px); }
+  .chapter-desc { font-size: 16px; }
+  .artist { margin-bottom: 64px; }
+  .artist-name { font-size: clamp(24px, 7vw, 40px); }
+  .artist-years { font-size: 10px; margin-left: 8px; }
+  .artist-tagline { font-size: 14px; }
+  .artist-body { font-size: 15px; line-height: 1.7; }
+  .gateway { padding: 20px; margin: 24px 0; }
+  .gateway-song { font-size: 18px; }
+  .gateway-text { font-size: 14px; }
+  .song-links { flex-direction: column; gap: 8px; }
+  .listen-btn { width: 100%; text-align: center; padding: 10px 16px; box-sizing: border-box; }
+  .track-list { gap: 8px; }
+  .track { font-size: 13px; padding: 5px 10px; }
+  .more-label { font-size: 9px; margin-bottom: 10px; }
+  .thread { font-size: 14px; padding: 14px 16px; }
+  .circumstance { padding: 14px 16px; }
+  .circumstance-text { font-size: 13px; }
+  .intro-box { padding: 20px; }
+  .intro-box p { font-size: 15px; }
+  .albums-grid { grid-template-columns: 1fr 1fr !important; gap: 12px !important; }
+  .footer { padding: 40px 20px; }
+  .footer-quote { font-size: 18px; }
+}
+
+@media (max-width: 480px) {
+  .chapter-inner { padding: 40px 16px 48px; }
+  .chapter-title { font-size: clamp(22px, 9vw, 36px); }
+  .artist-name { font-size: clamp(22px, 8vw, 34px); }
+  .artist-body { font-size: 14px; }
+  .gateway-song { font-size: 16px; }
+  .albums-grid { grid-template-columns: 1fr !important; }
+}
+
 </style>
 </head>
 <body>
@@ -1119,6 +1185,7 @@ body::before {
       {n:'Brownie McGhee & Sonny Terry', b:1915,d:1996,e:'delta',  i:'BS', id:'artist-brownie-mcghee-sonny-terry'},
       {n:'Frank Frost',             b:1936,d:1999,e:'delta',  i:'FF', id:'artist-frank-frost'},
       {n:'Fred McDowell',           b:1904,d:1972,e:'delta',  i:'FM', id:'artist-fred-mcdowell'},
+      {n:'Skip James',              b:1902,d:1969,e:'delta',  i:'SK', id:'artist-skip-james'},
       {n:'Son House',              b:1902,d:1988,e:'delta',  i:'SH', id:'artist-son-house'},
       {n:'Big Bill Broonzy',       b:1903,d:1958,e:'chicago',i:'BB', id:'artist-big-bill-broonzy'},
       {n:'Lucille Bogan',           b:1897,d:1948,e:'queens', i:'LB', id:'artist-lucille-bogan'},
@@ -1157,6 +1224,7 @@ body::before {
       {n:'Mark Knopfler',          b:1949,d:null,e:'modern', i:'MK', id:'artist-mark-knopfler'},
       {n:'Bonnie Raitt',           b:1949,d:null,e:'queens', i:'BR', id:'artist-bonnie-raitt'},
       {n:'Stevie Ray Vaughan',     b:1954,d:1990,e:'modern', i:'SV', id:'artist-stevie-ray-vaughan'},
+      {n:'Angela Strehli',         b:1945,d:null,e:'queens', i:'AS', id:'artist-angela-strehli'},
       {n:'Sue Foley',              b:1968,d:null,e:'queens', i:'SF', id:'artist-sue-foley'},
       {n:'Joe Bonamassa',          b:1977,d:null,e:'modern', i:'JB', id:'artist-joe-bonamassa'},
       {n:'Jimmie Vaughan',         b:1951,d:null, e:'modern', i:'JV', id:'artist-jimmie-vaughan'},
@@ -1494,6 +1562,40 @@ body::before {
       </div>
     </div>
 
+    <div class="artist" id="artist-skip-james">
+      <div class="artist-header">
+        <div class="artist-name">Skip James</div>
+        <div class="artist-years">1902 – 1969</div>
+      </div>
+      <div class="artist-tagline">The Bentonia School · The Highest Voice in the Blues · Lost for Thirty Years · Found in a Hospital in Mississippi</div>
+      <div class="artist-body">
+        <p>Nehemiah Curtis James was born in Bentonia, Mississippi in 1902, the son of a preacher. He developed a guitar style entirely his own — an open D minor tuning that produced a dark, droning, minor-key sound unlike anything else in American music, and a voice that operated in a high, keening falsetto that sat outside every established blues tradition. Where most blues musicians expressed suffering through grit and volume, Skip James expressed it through a kind of cold, ethereal precision that was more unsettling than any shout could be.</p>
+        <p>He recorded twenty-six sides for Paramount Records in Grafton, Wisconsin in 1931 — the same label and nearly the same sessions that captured Charley Patton and Son House. The recordings were commercial failures at the time. Devil Got My Woman, I'm So Glad, Hard Time Killing Floor Blues, 22-20 Blues — each one a small masterpiece of existential dread, technically brilliant and emotionally remote in a way that felt almost inhuman. The sessions finished. Paramount collapsed. Skip James returned to Mississippi, became a preacher, and disappeared from the music world entirely for thirty-three years.</p>
+        <p>In 1964, blues researchers John Fahey, Bill Barth and Henry Vestine found him in a hospital in Tunica, Mississippi, seriously ill. He had heard nothing of the blues revival. He did not know his records had become mythologised. He recovered, was taken to Newport Folk Festival that summer, and performed on the same stage as Son House — two men from the same 1931 Paramount sessions, rediscovered in the same year, meeting again after thirty years. Eric Clapton heard I'm So Glad and recorded it with Cream in 1966, putting it on their first album and crediting James. The royalties helped James survive his final years. He died of cancer in Philadelphia on 3 October 1969. His guitar style — the Bentonia school — remains one of the most distinctive regional traditions in all of American music.</p>
+      </div>
+      <div class="circumstance">
+        <div class="circumstance-text">When Cream's version of I'm So Glad became a hit in 1966, Eric Clapton made a point of crediting Skip James publicly and ensuring the royalties reached him. It was one of the rare moments in blues history when the original artist lived long enough to receive some recognition from the music that had taken his work. James died three years later. The Paramount recordings that failed commercially in 1931 are now considered among the most important documents in American music history.</div>
+      </div>
+      <div class="gateway">
+        <div class="gateway-song">Devil Got My Woman (1931)</div>
+        <div class="gateway-text">That voice. That tuning. That key of D minor that sounds like nothing else in the blues. This recording was made in a Wisconsin furniture factory in 1931 and sold almost nothing. It is one of the most haunting three minutes in American music. Listen once and you will never forget it.</div>
+        <div class="song-links">
+          <a class="listen-btn yt" href="https://www.youtube.com/results?search_query=Skip+James+Devil+Got+My+Woman+1931+original+Paramount" target="_blank">▶ Devil Got My Woman</a>
+          <a class="listen-btn sp" href="https://open.spotify.com/search/Skip%20James%20Devil%20Got%20My%20Woman" target="_blank">● Spotify</a>
+        </div>
+      </div>
+      <div class="more-tracks">
+        <div class="more-label">Then Listen To</div>
+        <div class="track-list">
+          <a class="track" href="https://www.youtube.com/results?search_query=Skip+James+Hard+Time+Killing+Floor+Blues+1931" target="_blank">Hard Time Killing Floor Blues (1931)</a>
+          <a class="track" href="https://www.youtube.com/results?search_query=Skip+James+Im+So+Glad+original+1931" target="_blank">I'm So Glad (1931 — before Cream)</a>
+          <a class="track" href="https://www.youtube.com/results?search_query=Cream+Im+So+Glad+Skip+James+1966" target="_blank">Cream — I'm So Glad (what Clapton heard)</a>
+          <a class="track" href="https://www.youtube.com/results?search_query=Skip+James+Newport+Folk+Festival+1964" target="_blank">Newport Folk Festival 1964 — live</a>
+          <a class="track" href="https://www.youtube.com/results?search_query=Skip+James+22-20+Blues+Paramount" target="_blank">22-20 Blues</a>
+        </div>
+      </div>
+    </div>
+
     <div class="artist" id="artist-robert-johnson">
       <div class="artist-header">
         <div class="artist-name">Robert Johnson</div>
@@ -1559,16 +1661,16 @@ body::before {
 
     </div>
 
-    <div class="artist" id="artist-sleepy-john-estes">
+    <div class="artist" id="artist-sleepy-john-estes" style="background:#0a0604;padding:24px;border-radius:4px;margin-bottom:32px;">
       <div class="artist-header">
-        <div class="artist-name">Sleepy John Estes</div>
-        <div class="artist-years">1899 – 1977</div>
+        <div class="artist-name" style="color:#f2e8d5!important">Sleepy John Estes</div>
+        <div class="artist-years" style="color:rgba(242,232,213,0.55)!important">1899 – 1977</div>
       </div>
-      <div class="artist-tagline">The Most Crying Voice in the Blues · Brownsville, Tennessee · Rediscovered After Twenty Years</div>
-      <div class="artist-body">
-        <p>John Adam Estes was born in Ripley, Tennessee in 1899 and raised in Brownsville, where he spent most of his life. He lost his left eye in childhood from a rock-throwing accident and went completely blind as an adult. His vocal style was unlike anyone else in the blues — a raw, crying, sobbing, pleading delivery that sat entirely outside the Delta or Texas or Chicago traditions, something entirely personal that critics struggled to describe except to call it "the most crying voice in the blues." He recorded extensively for Decca and Bluebird through the 1930s, making records with mandolin player Yank Rachell and harmonica player Hammie Nixon — a loose, joyful, deeply personal sound rooted in Brownsville rather than the Delta.</p>
-        <p>Then he disappeared. For over twenty years — through the 1940s and 1950s — Sleepy John Estes made no records and received no attention. The music business assumed he was dead. In 1962, researchers Bob Koester and David Blumenthal went to Brownsville, Tennessee looking for him. They found him alive — completely blind, living in a dilapidated shack without electricity, still playing guitar, still singing in that extraordinary crying voice exactly as he had recorded in 1935. He was 62 years old. The rediscovery recordings he made for Delmark Records that year are among the most emotionally overwhelming documents in the history of American music. An old blind man in a broken-down shack in Tennessee, playing the same songs he had recorded thirty years earlier as if no time had passed at all. Because for him, essentially, it hadn't.</p>
-        <p>He performed at Newport Folk Festival in 1964 and at Ann Arbor Blues Festival in 1969. He continued recording and performing until the early 1970s. He died in Brownsville on 5 June 1977, aged 77, in the same town where he had been born. His song Milk Cow Blues has been recorded by Elvis Presley, the Kinks, Ricky Nelson, Bob Dylan and dozens of others. Most of them did not know where it came from. Now you do.</p>
+      <div class="artist-tagline" style="color:#c47a0a!important">The Most Crying Voice in the Blues · Brownsville, Tennessee · Rediscovered After Twenty Years</div>
+      <div class="artist-body" style="color:#f2e8d5!important">
+        <p style="color:#f2e8d5!important">John Adam Estes was born in Ripley, Tennessee in 1899 and raised in Brownsville, where he spent most of his life. He lost his left eye in childhood from a rock-throwing accident and went completely blind as an adult. His vocal style was unlike anyone else in the blues — a raw, crying, sobbing, pleading delivery that sat entirely outside the Delta or Texas or Chicago traditions, something entirely personal that critics struggled to describe except to call it "the most crying voice in the blues." He recorded extensively for Decca and Bluebird through the 1930s, making records with mandolin player Yank Rachell and harmonica player Hammie Nixon — a loose, joyful, deeply personal sound rooted in Brownsville rather than the Delta.</p>
+        <p style="color:#f2e8d5!important">Then he disappeared. For over twenty years — through the 1940s and 1950s — Sleepy John Estes made no records and received no attention. The music business assumed he was dead. In 1962, researchers Bob Koester and David Blumenthal went to Brownsville, Tennessee looking for him. They found him alive — completely blind, living in a dilapidated shack without electricity, still playing guitar, still singing in that extraordinary crying voice exactly as he had recorded in 1935. He was 62 years old. The rediscovery recordings he made for Delmark Records that year are among the most emotionally overwhelming documents in the history of American music. An old blind man in a broken-down shack in Tennessee, playing the same songs he had recorded thirty years earlier as if no time had passed at all. Because for him, essentially, it hadn't.</p>
+        <p style="color:#f2e8d5!important">He performed at Newport Folk Festival in 1964 and at Ann Arbor Blues Festival in 1969. He continued recording and performing until the early 1970s. He died in Brownsville on 5 June 1977, aged 77, in the same town where he had been born. His song Milk Cow Blues has been recorded by Elvis Presley, the Kinks, Ricky Nelson, Bob Dylan and dozens of others. Most of them did not know where it came from. Now you do.</p>
       </div>
       <div class="circumstance">
         <div class="circumstance-text">When Koester and Blumenthal found Estes in Brownsville in 1962, he was living in poverty so complete that neighbours had to be asked to confirm he was still alive. The contrast between the man they found and the vibrant recordings he had made in the 1930s is one of the great moral indictments of the recording industry's treatment of its Black artists. He had received essentially nothing from his Decca and Bluebird recordings. The music had gone out into the world and enriched everyone except the man who made it.</div>
@@ -1582,20 +1684,20 @@ body::before {
         </div>
       </div>
       <div class="more-tracks">
-        <div class="more-label">Then Listen To</div>
+        <div class="more-label" style="color:rgba(242,232,213,0.55)!important">Then Listen To</div>
         <div class="track-list">
-          <a class="track" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Milk+Cow+Blues+original+1935" target="_blank">Milk Cow Blues (1935 — the original)</a>
-          <a class="track" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Drop+Down+Mama" target="_blank">Drop Down Mama</a>
-          <a class="track" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Newport+Folk+Festival+1964" target="_blank">Newport Folk Festival 1964 — live</a>
-          <a class="track" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Yank+Rachell+Hammie+Nixon" target="_blank">Estes with Yank Rachell and Hammie Nixon</a>
-          <a class="track" href="https://www.youtube.com/results?search_query=Elvis+Presley+Milk+Cow+Blues+Boogie+Sun+Records" target="_blank">Elvis Presley — Milk Cow Blues Boogie (the cover)</a>
+          <a class="track" style="color:#f2e8d5!important;background:rgba(255,255,255,0.07)!important;border-color:rgba(242,232,213,0.2)!important" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Milk+Cow+Blues+original+1935" target="_blank">Milk Cow Blues (1935 — the original)</a>
+          <a class="track" style="color:#f2e8d5!important;background:rgba(255,255,255,0.07)!important;border-color:rgba(242,232,213,0.2)!important" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Drop+Down+Mama" target="_blank">Drop Down Mama</a>
+          <a class="track" style="color:#f2e8d5!important;background:rgba(255,255,255,0.07)!important;border-color:rgba(242,232,213,0.2)!important" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Newport+Folk+Festival+1964" target="_blank">Newport Folk Festival 1964 — live</a>
+          <a class="track" style="color:#f2e8d5!important;background:rgba(255,255,255,0.07)!important;border-color:rgba(242,232,213,0.2)!important" href="https://www.youtube.com/results?search_query=Sleepy+John+Estes+Yank+Rachell+Hammie+Nixon" target="_blank">Estes with Yank Rachell and Hammie Nixon</a>
+          <a class="track" style="color:#f2e8d5!important;background:rgba(255,255,255,0.07)!important;border-color:rgba(242,232,213,0.2)!important" href="https://www.youtube.com/results?search_query=Elvis+Presley+Milk+Cow+Blues+Boogie+Sun+Records" target="_blank">Elvis Presley — Milk Cow Blues Boogie (the cover)</a>
         </div>
       </div>
     </div>
 
-    <div class="thread">
-      <strong>The Thread</strong>
-      From Charley Patton on Dockery Plantation to Robert Johnson at the crossroads to Fred McDowell in Como playing the same ancient slide tradition in 1959 that nobody had thought to record before — to Sleepy John Estes in a broken-down shack in Brownsville, Tennessee in 1962, rediscovered after twenty years of silence, still carrying the music exactly as he had left it. The Delta blues traveled through teachers and students, through juke joints and churches and farm fields, before a single note was ever electrified. Everything that follows is built on this foundation. Fred McDowell was still building it when Alan Lomax found him. Sleepy John Estes was still carrying it when Bob Koester knocked on his door. They never stopped.
+    <div class="thread" style="color:#f2e8d5!important">
+      <strong style="color:#c47a0a!important">The Thread</strong>
+      From Charley Patton on Dockery Plantation to Robert Johnson at the crossroads to Fred McDowell in Como playing the same ancient slide tradition in 1959 that nobody had thought to record before — to Sleepy John Estes in a broken-down shack in Brownsville, Tennessee in 1962, rediscovered after twenty years of silence, still carrying the music exactly as he had left it. The Delta blues traveled through teachers and students, through juke joints and churches and farm fields, before a single note was ever electrified. Everything that follows is built on this foundation. Fred McDowell was still building it when Alan Lomax found him. Sleepy John Estes was still carrying it when Bob Koester knocked on his door. And in Memphis, through all of it, <strong style="color:#c47a0a!important">Walter "Furry" Lewis</strong> (1893–1981) — born in Greenwood, Mississippi, one leg lost jumping a freight train, Vocalion and Victor recordings from the late 1920s, Newport Folk Festival, a visit from Joni Mitchell who wrote a song about him that he reportedly did not enjoy, and a final death in Memphis in 1981 aged 88, having outlived almost everyone. His ragtime-blues style, rooted in the pre-Delta minstrel and medicine show tradition as much as the Delta itself, represents something the standard blues history rarely captures: the music before the music hardened into its canonical form. They never stopped.
     </div>
 
   </div>
@@ -2745,6 +2847,34 @@ body::before {
       </div>
     </div>
 
+    <div class="artist" id="artist-angela-strehli">
+      <div class="artist-header">
+        <div class="artist-name">Angela Strehli</div>
+        <div class="artist-years">b. 1945</div>
+      </div>
+      <div class="artist-tagline">The Godmother of Austin Blues · Antone's · The Woman Who Helped Build the Room</div>
+      <div class="artist-body">
+        <p>Angela Strehli was born in Lubbock, Texas in 1945. Her place in this chapter rests on two things: a voice that carries Chicago and Texas blues with equal ease, and the fact that she helped build the room where a generation of Texas blues players found their feet. In 1975 she was part of the group around Clifford Antone that opened Antone's in Austin — the club that brought Muddy Waters, Jimmy Reed, Albert Collins and other heroes to Texas, and gave a young Stevie Ray Vaughan, Jimmie Vaughan and the Fabulous Thunderbirds a home. Without Antone's the Austin blues scene does not look the way it does.</p>
+        <p>Her own records came later and were worth the wait. Soul Shake (1987) and Blonde and Blue (1994) are the places to start — warm, unhurried, deeply rooted, a singer who learned the music from the people who made it. In 1990 she joined Lou Ann Barton and Marcia Ball for Dreams Come True, three of Texas's finest women singers on one record. Sue Foley, a young Canadian guitarist who arrived in Austin and signed with Antone's Records, is part of the line that runs through the club Strehli helped open.</p>
+      </div>
+      <div class="gateway">
+        <div class="gateway-song">Soul Shake (1987)</div>
+        <div class="gateway-text">Start here. A Texas blues and soul singer in full command, recorded for the label attached to the club she helped build. No theatrics — just a voice that knows exactly where it came from.</div>
+        <div class="song-links">
+          <a class="listen-btn yt" href="https://www.youtube.com/results?search_query=Angela+Strehli+Soul+Shake" target="_blank">▶ YouTube</a>
+          <a class="listen-btn sp" href="https://open.spotify.com/search/Angela%20Strehli%20Soul%20Shake" target="_blank">● Spotify</a>
+        </div>
+      </div>
+      <div class="more-tracks">
+        <div class="more-label">Then Listen To</div>
+        <div class="track-list">
+          <a class="track" href="https://www.youtube.com/results?search_query=Angela+Strehli+Blonde+and+Blue" target="_blank">Blonde and Blue (1994)</a>
+          <a class="track" href="https://www.youtube.com/results?search_query=Dreams+Come+True+Lou+Ann+Barton+Marcia+Ball+Angela+Strehli" target="_blank">Dreams Come True (1990, with Lou Ann Barton and Marcia Ball)</a>
+          <a class="track" href="https://www.youtube.com/results?search_query=Angela+Strehli+live" target="_blank">Angela Strehli — Live</a>
+        </div>
+      </div>
+    </div>
+
     <div class="artist" id="artist-sue-foley">
       <div class="artist-header">
         <div class="artist-name">Sue Foley</div>
@@ -2777,7 +2907,7 @@ body::before {
 
     <div class="thread">
       <strong>The Thread</strong>
-      Lucille Bogan to Memphis Minnie to Ma Rainey to Sister Rosetta Tharpe to Bessie Smith to Big Mama Thornton to Barbara Lynn to Etta James to Koko Taylor to Bonnie Raitt to Sue Foley to Shemekia Copeland to Larkin Poe. An unbroken line of women who carried the blues when the world was not paying attention to them — and carried it with complete authority, complete honesty, and voices that will outlast everything. The women built the blues. Never forget it.
+      Lucille Bogan to Memphis Minnie to Ma Rainey to Sister Rosetta Tharpe to Bessie Smith to Big Mama Thornton to Barbara Lynn to Etta James to Koko Taylor to Bonnie Raitt to Angela Strehli to Sue Foley to Shemekia Copeland to Larkin Poe. An unbroken line of women who carried the blues when the world was not paying attention to them — and carried it with complete authority, complete honesty, and voices that will outlast everything. The women built the blues. Never forget it.
     </div>
 
   </div>
@@ -4590,5 +4720,7 @@ body::before {
   <p class="footer-attr" style="margin-top:8px;opacity:0.5;font-size:10px;">In memory of Kabuli Rath — Debanshu Rath — who played the blues in Bhubaneswar for fifty years. The guitar he gave is still warm.</p>
 </footer>
 
+<script data-goatcounter="https://kprasad.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
