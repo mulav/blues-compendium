@@ -1,0 +1,1 @@
+This isa compendium of Blues music along with the history the artists, the atmosphere of blus and links to some of the blues music numbers. It has a special reference to the Indian Blues music scene and the vrius artists and the blues music festivals.
